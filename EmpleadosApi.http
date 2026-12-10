@@ -1,0 +1,14 @@
+@baseUrl = http://localhost:5027
+
+GET {{baseUrl}}/api/employees
+
+###
+
+POST {{baseUrl}}/api/employees
+Content-Type: application/json
+
+{
+  "name": "Ana Pérez",
+  "salary": 150000,
+  "departmentId": 1
+}
