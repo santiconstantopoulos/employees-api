@@ -26,6 +26,12 @@ public class EmployeesController : ControllerBase
         return await _employeeService.GetAllEmployees();
     }
 
+    [HttpGet("{id}")]
+    public async Task<EmployeeDto?> GetEmployeeById(int id)
+    {
+        return await _employeeService.GetEmployeeById(id);
+    }
+
     [HttpPost]
     public async Task<IActionResult> AddEmployee(Employee employee)
     {

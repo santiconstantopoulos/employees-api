@@ -8,5 +8,8 @@ namespace EmpleadosApi.Interfaces;
 public interface IEmployeeRepository
 {
     Task<IEnumerable<EmployeeDto>> GetAllAsync();
+
+    Task<EmployeeDto?> GetByIdAsync(int id);
+
     Task AddAsync(Employee employee);
 }

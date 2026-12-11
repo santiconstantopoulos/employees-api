@@ -32,6 +32,21 @@ public class EmployeeRepository : IEmployeeRepository
             .ToListAsync();
     }
 
+    public async Task<EmployeeDto?> GetByIdAsync(int id)
+    {
+        return await _context.Employees
+            .Where(e => e.Id == id)
+            .Select(e => new EmployeeDto
+            {
+                Id = e.Id,
+                Name = e.Name,
+                Department = e.Department.Name,
+                Salary = e.Salary
+            })
+            .FirstOrDefaultAsync(e => e.Id == id);
+
+    }
+
     public async Task AddAsync(Employee employee)
     {
         await _context.Employees.AddAsync(employee);

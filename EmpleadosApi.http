@@ -4,6 +4,10 @@ GET {{baseUrl}}/api/employees
 
 ###
 
+GET {{baseUrl}}/api/employees/2
+
+###
+
 POST {{baseUrl}}/api/employees
 Content-Type: application/json
 

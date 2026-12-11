@@ -20,6 +20,11 @@ public class EmployeeService : IEmployeeService
         return await _employeeRepository.GetAllAsync();
     }
 
+    public async Task<EmployeeDto?> GetEmployeeById(int id)
+    {
+        return await _employeeRepository.GetByIdAsync(id);
+    }
+
     public async Task AddEmployee(Employee employee)
     {
         await _employeeRepository.AddAsync(employee);
